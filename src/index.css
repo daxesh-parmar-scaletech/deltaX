@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Background palette */
+    --background: 40 16% 97%;
+    --foreground: 222 28% 15%;
+
+    /* Surfaces */
+    --card: 220 15% 99%;
+    --card-foreground: 222 28% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 28% 18%;
+
+    /* Primary theme: TEAL / CYAN */
+    --primary: 186 72% 45%; /* main */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 186 72% 65%;
+    --primary-dark: 186 72% 35%;
+
+    /* Supporting */
+    --secondary: 220 13% 94%;
+    --secondary-foreground: 222 28% 18%;
+
+    --muted: 220 10% 92%;
+    --muted-foreground: 222 13% 46%;
+
+    --accent: 186 72% 58%;
+    --accent-foreground: 222 28% 15%;
+
+    /* Feedback colors */
+    --destructive: 0 70% 53%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 146 45% 44%;
+    --success-foreground: 0 0% 100%;
+    --warning: 40 90% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Borders */
+    --border: 220 12% 87%;
+    --input: 220 12% 87%;
+    --ring: 186 72% 45%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(186 72% 45%), hsl(186 72% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(220 13% 98%), hsl(220 13% 94%));
+    --gradient-accent: linear-gradient(135deg, hsl(186 72% 58%), hsl(186 72% 72%));
+
+    /* Chat bubbles */
+    --chat-user-bg: 186 72% 45%;
+    --chat-user-fg: 0 0% 100%;
+    --chat-ai-bg: 220 14% 96%;  
+    --chat-ai-fg: 222 28% 14%;
+
+    /* UX */
+    --radius: 0.75rem;
+    --transition-smooth: all 0.3s cubic-bezier(0.4,0,0.2,1);
+
+    /* Sidebar */
+    --sidebar-background: 186 72% 97%;
+    --sidebar-foreground: 222 28% 14%;
+    --sidebar-primary: 186 72% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 94%;
+    --sidebar-accent-foreground: 186 72% 45%;
+    --sidebar-border: 220 13% 89%;
+    --sidebar-ring: 186 72% 45%;
+  }
+
+  /* Dark mode refinement */
+  .dark {
+    --background: 220 15% 14%;
+    --foreground: 220 18% 96%;
+
+    --card: 220 13% 18%;
+    --card-foreground: 220 18% 96%;
+    --popover: 220 13% 20%;
+    --popover-foreground: 220 20% 98%;
+
+    --primary: 186 72% 58%;
+    --primary-foreground: 222 28% 12%;
+
+    --secondary: 220 13% 26%;
+    --secondary-foreground: 220 20% 96%;
+
+    --muted: 220 10% 22%;
+    --muted-foreground: 215 14% 66%;
+
+    --accent: 186 72% 65%;
+    --accent-foreground: 222 28% 12%;
+
+    --destructive: 0 55% 40%;
+    --destructive-foreground: 220 20% 96%;
+
+    --border: 220 13% 28%;
+    --input: 220 13% 28%;
+    --ring: 186 72% 58%;
+
+    --sidebar-background: 220 13% 11%;
+    --sidebar-foreground: 220 20% 96%;
+    --sidebar-primary: 186 72% 58%;
+    --sidebar-primary-foreground: 222 28% 12%;
+    --sidebar-accent: 220 13% 20%;
+    --sidebar-accent-foreground: 186 72% 58%;
+    --sidebar-border: 220 13% 28%;
+    --sidebar-ring: 186 72% 58%;
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Custom animations */
+  @keyframes typing {
+    0%, 20% { opacity: 0; }
+    40%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes thinking {
+    0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes slide-in-bottom {
+    0% { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 30px hsl(var(--primary) / 0.6); }
+  }
+
+  .animate-typing {
+    animation: typing 1.5s infinite;
+  }
+
+  .animate-thinking {
+    animation: thinking 1.4s infinite ease-in-out;
+  }
+
+  .animate-slide-in-bottom {
+    animation: slide-in-bottom 0.4s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+
+  /* Chat message animations */
+  .chat-message-enter {
+    animation: slide-in-bottom 0.4s ease-out;
+  }
+
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+}
